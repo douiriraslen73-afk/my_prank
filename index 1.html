@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Error</title>
+    <style>
+        body {
+            background-color: black;
+            color: red;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        #warning {
+            display: none;
+        }
+        .glitch {
+            font-size: 30px;
+            font-weight: bold;
+            animation: flash 0.1s infinite;
+        }
+        @keyframes flash {
+            0% { background-color: red; color: black; }
+            50% { background-color: black; color: red; }
+            100% { background-color: red; color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <button onclick="startPrank()" style="padding: 20px; font-size: 20px; cursor: pointer;">
+            Click to View Private Photo
+        </button>
+    </div>
+
+    <div id="warning">
+        <div class="glitch">
+            <h1>SYSTEM HACKED</h1>
+            <p>DOWNLOADING ALL PRIVATE DATA...</p>
+            <p id="counter">0%</p>
+            <p>LOCATION: TUNIS, TUNISIA</p>
+            <p>IP ADDRESS: 192.168.1.105</p>
+        </div>
+    </div>
+
+    <script>
+        function startPrank() {
+            // مخفي زر البداية ونظهر شاشة الرعب
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('warning').style.display = 'block';
+
+            // التليفون يبدا يـ Vibrer (يخدم كان على Android)
+            if (navigator.vibrate) {
+                navigator.vibrate([500, 200, 500, 200, 500]);
+            }
+
+            // نطلعو الـ Full Screen باش يحس التليفون تبلوكا
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            }
+
+            // عداد وهمي متع تحميل البيانات
+            let count = 0;
+            let counterElem = document.getElementById('counter');
+            let interval = setInterval(() => {
+                count++;
+                counterElem.innerText = count + "%";
+                if (count >= 100) {
+                    clearInterval(interval);
+                    alert("FATAL ERROR: DEVICE CONTROL TRANSFERRED!");
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
